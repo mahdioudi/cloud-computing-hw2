@@ -1,27 +1,18 @@
-"""Queue stored as one name per line."""
+"""TEMPORARY no-lock baseline for the Part 2 race-condition experiment.
+
+This file is intentionally unsafe and must be replaced by the locked version
+after the baseline experiment has been recorded.
+"""
 
 from __future__ import annotations
 
-import fcntl
 import os
-from collections.abc import Iterator
-from contextlib import contextmanager
+import time
 from pathlib import Path
-from typing import TextIO
-
-
-@contextmanager
-def _exclusive_lock(file: TextIO) -> Iterator[None]:
-    """Lock the queue file across threads and processes."""
-    fcntl.flock(file.fileno(), fcntl.LOCK_EX)
-    try:
-        yield
-    finally:
-        fcntl.flock(file.fileno(), fcntl.LOCK_UN)
 
 
 def join(path: str | Path, name: str) -> int:
-    """Append one person and return the ticket number."""
+    """Append one person and return the ticket number (without locking)."""
     if not isinstance(name, str):
         raise TypeError("Name must be a string")
 
@@ -36,11 +27,15 @@ def join(path: str | Path, name: str) -> int:
     queue_path = Path(path)
     queue_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with queue_path.open("a+", encoding="utf-8") as file, _exclusive_lock(file):
+    with queue_path.open("a+", encoding="utf-8") as file:
         file.seek(0)
         content = file.read()
 
         ticket = len(content.splitlines()) + 1
+
+        # Temporary delay to make the read/modify/write race reproducible.
+        # This line MUST be removed from the final locked implementation.
+        time.sleep(0.02)
 
         file.seek(0, os.SEEK_END)
 
@@ -54,7 +49,7 @@ def join(path: str | Path, name: str) -> int:
 
 
 def take(path: str | Path) -> str:
-    """Remove and return the first name."""
+    """Remove and return the first name (without locking in this baseline)."""
     queue_path = Path(path)
 
     try:
@@ -62,7 +57,7 @@ def take(path: str | Path) -> str:
     except FileNotFoundError as exc:
         raise LookupError("Queue is empty") from exc
 
-    with file, _exclusive_lock(file):
+    with file:
         file.seek(0)
         names = file.read().splitlines()
 
