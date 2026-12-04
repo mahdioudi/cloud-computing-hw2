@@ -1,0 +1,12 @@
+===== THREE APP REPLICAS + NGINX =====
+NAME            IMAGE          COMMAND                  SERVICE   CREATED         STATUS         PORTS
+part2-app-1     part2-app      "python -m app.server"   app       9 minutes ago   Up 9 minutes   8000/tcp
+part2-app-2     part2-app      "python -m app.server"   app       9 minutes ago   Up 9 minutes   8000/tcp
+part2-app-3     part2-app      "python -m app.server"   app       9 minutes ago   Up 9 minutes   8000/tcp
+part2-nginx-1   nginx:alpine   "/docker-entrypoint.…"   nginx     9 minutes ago   Up 9 minutes   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp
+===== HEALTH CHECK =====
+20/20 HEALTH REQUESTS PASSED
+===== LOAD BALANCING UPSTREAMS =====
+172.18.0.2:8000
+172.18.0.3:8000
+172.18.0.4:8000

@@ -1,0 +1,52 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 168B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 DONE 1.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 78B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12@sha256:c4aa5ba43fd26d3474002e6cac09b44e1ff61bd25429a727db81c2d3bd502bcd
+#5 resolve docker.io/library/python:3.12@sha256:c4aa5ba43fd26d3474002e6cac09b44e1ff61bd25429a727db81c2d3bd502bcd done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install -r requirements.txt
+#8 1.371 Collecting colorama==0.4.6 (from -r requirements.txt (line 1))
+#8 2.040   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#8 2.285 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#8 2.453 Installing collected packages: colorama
+#8 2.470 Successfully installed colorama-0.4.6
+#8 2.470 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 3.197 
+#8 3.197 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#8 3.197 [notice] To update, run: pip install --upgrade pip
+#8 DONE 3.3s
+
+#9 [5/5] COPY app.py .
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.2s done
+#10 exporting manifest sha256:5d90a4183b81bcf9d8a29e96c0de5cca3099eaadd04114cbb436ce79858ae6f6 done
+#10 exporting config sha256:ac73327eca6b20255f5b390e03f518982431945673dc05b0b65ead4994f998e1 done
+#10 exporting attestation manifest sha256:a28e5583245f628930b25eaf3665beff033dc5364c18fe098b65ec79bd80092b done
+#10 exporting manifest list sha256:acf6f268019a0080cbde7924f0e7894977d40f8139dbfffe79abda558f1ad6c4 done
+#10 naming to docker.io/library/cc-hello:full done
+#10 unpacking to docker.io/library/cc-hello:full 0.1s done
+#10 DONE 0.3s

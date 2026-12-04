@@ -80,7 +80,10 @@ def serve(host: str, port: int, data_dir: str) -> None:
             self.send_text(404, "not found")
 
 
-    server = ThreadingHTTPServer((host, port), QueueHandler)
+    class QueueHTTPServer(ThreadingHTTPServer):
+        request_queue_size = 256
+
+    server = QueueHTTPServer((host, port), QueueHandler)
     server.daemon_threads = True
 
     try:

@@ -1,0 +1,8 @@
+===== AFTER CONTAINER RECREATION =====
+NAME          IMAGE       COMMAND                  SERVICE   CREATED          STATUS          PORTS
+part2-app-1   part2-app   "python -m app.server"   app       21 seconds ago   Up 21 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+===== PERSISTED QUEUE DATA =====
+Mahdi
+===== VOLUME =====
+DRIVER    VOLUME NAME
+local     queue-data

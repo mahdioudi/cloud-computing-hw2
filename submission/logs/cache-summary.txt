@@ -1,0 +1,11 @@
+========== FIRST BUILD ==========
+#8 [4/5] RUN pip install -r requirements.txt
+#8 1.371 Collecting colorama==0.4.6 (from -r requirements.txt (line 1))
+#8 2.470 Successfully installed colorama-0.4.6
+#8 DONE 3.3s
+
+========== SECOND BUILD ==========
+#6 CACHED
+#7 CACHED
+#8 [4/5] RUN pip install -r requirements.txt
+#8 CACHED
