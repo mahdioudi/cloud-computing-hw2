@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/join"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": ""
+    }
+order: 3000
