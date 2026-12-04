@@ -1,0 +1,4 @@
+$kind: collection
+description: Change the baseUrl variable if APP_PORT is not 8000. Run the requests from top to bottom.
+variables:
+  baseUrl: http://localhost:8000

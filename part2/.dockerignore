@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+tests/
+postman/
+site/
+.venv/
+venv/
+.env
+.env.*
+requirements-dev.txt
+README.md
